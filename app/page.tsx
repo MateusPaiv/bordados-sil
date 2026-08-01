@@ -1,17 +1,85 @@
-const placeholderLabels = {
-  heroTop: "Foto vertical · em breve",
-  heroMain: "Foto principal · em breve",
-  stripOne: "Foto 03 · em breve",
-  stripTwo: "Foto 04 · em breve",
-  stripThree: "Foto 05 · em breve",
-  caseStudy: "Foto do trabalho · em breve",
-  aboutOne: "Foto da equipe · em breve",
-  aboutTwo: "Foto do ateliê · em breve",
-  aboutThree: "Foto de detalhe · em breve",
-  aboutFour: "Foto de produto · em breve",
-  aboutFive: "Foto 10 · em breve",
-  aboutSix: "Foto 11 · em breve",
-};
+import {
+  Asterisk,
+  ArrowRight,
+  ArrowUpRight,
+  AtSign,
+  Baby,
+  Flower2,
+  Gift,
+  Heart,
+  HeartHandshake,
+  Mail,
+  MapPin,
+  Menu,
+  MessageCircleHeart,
+  Package,
+  Ribbon,
+  Scissors,
+  Shirt,
+  Sparkles,
+  Spool,
+  Waves,
+  X,
+} from "lucide-react";
+
+const projects = [
+  {
+    category: "ENXOVAL",
+    title: "BEM-VINDO, BEBÊ",
+    label: "Foto de enxoval · em breve",
+    tone: "bg-petal",
+  },
+  {
+    category: "BATIZADO",
+    title: "MEMÓRIA ESPECIAL",
+    label: "Foto de batizado · em breve",
+    tone: "bg-sky",
+  },
+  {
+    category: "PERSONALIZADO",
+    title: "FEITO PRA VOCÊ",
+    label: "Foto de bordado · em breve",
+    tone: "bg-lilac",
+  },
+  {
+    category: "PRESENTE",
+    title: "CARINHO EM LINHAS",
+    label: "Foto de presente · em breve",
+    tone: "bg-lime/70",
+  },
+];
+
+const services = [
+  { icon: Baby, title: "Bordados infantis", description: "Toalhas, mantas e peças delicadas para os pequenos." },
+  { icon: Shirt, title: "Enxovais personalizados", description: "Conjuntos pensados para acompanhar momentos especiais." },
+  { icon: Ribbon, title: "Batizados", description: "Peças únicas para celebrar e guardar na memória." },
+  { icon: Gift, title: "Presentes afetivos", description: "Criações personalizadas para surpreender quem você ama." },
+  { icon: Scissors, title: "Bordado sob medida", description: "Sua ideia transformada em uma peça feita especialmente para você." },
+  { icon: Package, title: "Lembranças especiais", description: "Detalhes bordados para datas que merecem ser lembradas." },
+];
+
+const aboutItems = [
+  { icon: Shirt, label: "Enxovais" },
+  { icon: Spool, label: "Toalhas bordadas" },
+  { icon: Ribbon, label: "Batizados" },
+  { icon: Package, label: "Kits especiais" },
+  { icon: HeartHandshake, label: "Presentes afetivos" },
+];
+
+const testimonials = [
+  {
+    quote: "A peça ficou ainda mais linda do que eu imaginava. Dá para sentir o carinho em cada detalhe.",
+    name: "— Mariana, Curitiba",
+  },
+  {
+    quote: "Atendimento cuidadoso, acabamento impecável e uma entrega que emocionou toda a família.",
+    name: "— Ana Paula, São José dos Pinhais",
+  },
+  {
+    quote: "A Sil entendeu a ideia e transformou tudo em uma lembrança que vamos guardar para sempre.",
+    name: "— Camila, Curitiba",
+  },
+];
 
 function PhotoPlaceholder({
   label,
@@ -22,190 +90,214 @@ function PhotoPlaceholder({
 }) {
   return (
     <div
-      className={`photo-placeholder relative grid place-items-center overflow-hidden border-[1.5px] border-plum/60 bg-petal ${className}`}
+      className={`photo-slot relative grid min-w-0 place-items-center overflow-hidden ${className}`}
       aria-label={label}
     >
-      <div className="relative z-10 border border-plum/60 bg-cream/90 px-3 py-2 text-center text-[8px] font-bold uppercase tracking-[0.14em] text-plum">
+      <span className="relative z-10 max-w-[82%] rounded-full border border-plum/30 bg-cream/90 px-2.5 py-2 text-center text-[8px] font-bold uppercase tracking-[0.11em] text-plum shadow-sm sm:px-3 sm:text-[9px] sm:tracking-[0.13em]">
         {label}
-      </div>
+      </span>
     </div>
   );
 }
 
-function SewingMachineMark({ className = "" }: { className?: string }) {
+function ArrowButton({ label }: { label: string }) {
   return (
-    <span className={`relative inline-block h-7 w-10 ${className}`} aria-hidden="true">
-      <i className="absolute bottom-0 left-0 h-1.5 w-10 rounded-full bg-current" />
-      <i className="absolute bottom-1.5 left-1 h-2.5 w-7 border-x-[3px] border-b-[3px] border-current" />
-      <i className="absolute left-1 top-2 h-4 w-5 rounded-tl-lg border-l-[3px] border-t-[3px] border-current" />
-      <i className="absolute left-5 top-2 h-3 w-3 rounded-full border-[3px] border-current" />
-      <i className="absolute right-0 top-0 h-4 w-1 rounded-full bg-current" />
+    <span className="grid h-9 w-9 place-items-center rounded-full bg-cream text-wine transition-transform group-hover:translate-x-1" aria-label={label}>
+      <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
     </span>
   );
 }
 
-function Arrow({ direction = "left" }: { direction?: "left" | "right" }) {
-  return <span aria-hidden="true" className="text-3xl font-light">{direction === "left" ? "←" : "→"}</span>;
-}
-
 export default function Home() {
   return (
-    <main className="min-h-screen bg-orchid px-0 py-0 text-ink sm:px-8 sm:py-7 lg:px-12">
-      <div className="mx-auto max-w-[1040px] overflow-hidden bg-cream shadow-[0_20px_70px_rgba(38,5,54,0.24)]">
-        <div className="flex h-8 items-center justify-center bg-lime px-4 text-center text-[8px] font-bold tracking-[0.16em] text-plum sm:text-[9px]">
-          AGENDA ABERTA PARA ENCOMENDAS PERSONALIZADAS
-        </div>
+    <main className="min-h-screen overflow-x-clip bg-cream text-ink">
+      <header className="relative z-40 mx-auto flex w-full max-w-[1280px] items-center justify-between gap-3 px-4 py-5 sm:px-8 sm:py-7 lg:px-14">
+        <a href="#inicio" className="flex items-center gap-3 text-wine" aria-label="Bordados da Sil - início">
+          <Spool className="h-7 w-7 text-lime sm:h-8 sm:w-8" strokeWidth={2} aria-hidden="true" />
+          <span className="font-display text-[16px] leading-[0.86] tracking-[-0.04em] sm:text-[22px]">
+            BORDADOS<br />DA SIL
+          </span>
+        </a>
 
-        <header className="flex min-h-[72px] items-center justify-between gap-5 px-5 py-3 sm:px-7">
-          <a href="#inicio" className="flex items-center gap-2.5 text-wine" aria-label="Bordados da Sil - início">
-            <SewingMachineMark className="text-lime" />
-            <span className="whitespace-nowrap text-[26px] font-bold leading-none tracking-[-0.07em] sm:text-[34px]">bordados da sil</span>
-          </a>
-          <nav className="hidden items-center gap-8 font-editorial text-[15px] text-ink md:flex" aria-label="Navegação principal">
-            <a href="#servicos" className="transition-colors hover:text-wine">Serviços</a>
-            <a href="#sobre" className="transition-colors hover:text-wine">Sobre nós</a>
-            <a href="#portfolio" className="transition-colors hover:text-wine">Portfólio</a>
-            <a href="#instagram" aria-label="Instagram" className="grid h-5 w-5 place-items-center rounded-[6px] border-2 border-wine text-[9px] text-wine">●</a>
-            <a href="#contato" className="border border-plum bg-lime px-4 py-2 text-[8px] font-bold tracking-[0.12em] text-plum transition-transform hover:-translate-y-0.5">FALE CONOSCO</a>
+        <nav className="hidden items-center gap-5 text-[9px] font-bold uppercase tracking-[0.08em] text-plum md:flex lg:gap-8 lg:text-[10px]" aria-label="Navegação principal">
+          <a href="#portfolio" className="hover:text-wine">Trabalhos</a>
+          <a href="#servicos" className="hover:text-wine">Serviços</a>
+          <a href="#sobre" className="hover:text-wine">Sobre</a>
+          <a href="#experiencia" className="hover:text-wine">Experiência</a>
+          <a href="#contato" className="hover:text-wine">Contato</a>
+        </nav>
+
+        <a href="#contato" className="group hidden items-center gap-3 rounded-full bg-wine px-5 py-3 text-[9px] font-bold uppercase tracking-[0.1em] text-cream md:flex lg:px-6">
+          Vamos criar <Sparkles className="h-4 w-4 text-lime transition-transform group-hover:rotate-12" strokeWidth={2} aria-hidden="true" />
+        </a>
+
+        <details className="group md:hidden">
+          <summary className="grid h-11 w-11 cursor-pointer list-none place-items-center rounded-full bg-wine text-xl text-cream marker:content-none" aria-label="Abrir menu">
+            <Menu className="h-[18px] w-[18px] group-open:hidden" strokeWidth={2} aria-hidden="true" />
+            <X className="hidden h-[18px] w-[18px] group-open:block" strokeWidth={2} aria-hidden="true" />
+          </summary>
+          <nav className="absolute left-4 right-4 top-[72px] flex flex-col rounded-[24px] bg-plum p-4 text-[11px] font-bold uppercase tracking-[0.08em] text-cream shadow-[0_18px_45px_rgba(38,5,54,0.3)]" aria-label="Navegação móvel">
+            <a href="#portfolio" className="border-b border-cream/15 px-3 py-3">Trabalhos</a>
+            <a href="#servicos" className="border-b border-cream/15 px-3 py-3">Serviços</a>
+            <a href="#sobre" className="border-b border-cream/15 px-3 py-3">Sobre</a>
+            <a href="#experiencia" className="border-b border-cream/15 px-3 py-3">Experiência</a>
+            <a href="#contato" className="mt-3 rounded-full bg-lime px-4 py-3 text-center text-plum">Vamos criar</a>
           </nav>
-          <a href="#contato" className="border border-plum bg-lime px-3 py-2 text-[8px] font-bold tracking-[0.12em] text-plum md:hidden">CONTATO</a>
-        </header>
+        </details>
+      </header>
 
-        <section id="inicio" className="relative min-h-[570px] overflow-hidden px-6 pb-16 pt-16 sm:px-16 md:min-h-[610px] md:px-20 md:pt-20">
-          <div className="relative z-10 max-w-[510px]">
-            <h1 className="font-script text-[69px] leading-[0.69] text-wine sm:text-[96px] md:text-[112px]">
-              bordados<br />
-              feitos com<br />
-              amor
-            </h1>
-            <div className="mt-10 max-w-[265px]">
-              <p className="mb-1 text-[9px] font-bold tracking-[0.15em] text-plum">BORDADOS DA SIL · CURITIBA</p>
-              <p className="text-[11px] leading-[1.45] text-ink">Peças personalizadas para transformar momentos especiais em lembranças para a vida inteira.</p>
-              <a href="#contato" className="mt-5 inline-block border border-plum bg-lime px-4 py-2 text-[8px] font-bold tracking-[0.13em] text-plum">FAÇA SUA ENCOMENDA</a>
-            </div>
+      <section id="inicio" className="relative mx-auto w-full max-w-[1280px] px-4 pb-12 pt-6 sm:px-8 sm:pb-16 sm:pt-10 lg:min-h-[690px] lg:px-14 lg:pb-24 lg:pt-14">
+        <div className="pointer-events-none absolute -left-24 top-36 h-60 w-60 rounded-full border-[46px] border-petal opacity-80 sm:h-72 sm:w-72 sm:border-[58px]" />
+        <Asterisk className="absolute left-2 top-20 h-12 w-12 rotate-12 text-magenta sm:left-8 sm:top-24 sm:h-16 sm:w-16 lg:left-12" strokeWidth={1.7} aria-hidden="true" />
+        <Sparkles className="absolute left-[48%] top-28 hidden h-10 w-10 text-lime lg:block" strokeWidth={1.8} aria-hidden="true" />
+
+        <div className="relative z-20 min-w-0 max-w-[760px] lg:max-w-[640px] xl:max-w-[700px]">
+          <h1 className="hero-title font-display leading-[0.84] tracking-[-0.055em] text-wine">
+            BORDADOS<br />QUE CONTAM<br />
+            <span className="relative inline-block">
+              HISTÓRIAS
+              <em className="unique-script absolute left-[43%] font-script font-normal tracking-normal text-magenta">únicas</em>
+            </span>
+          </h1>
+          <p className="mt-16 max-w-[440px] text-[15px] leading-[1.65] text-plum sm:mt-20 sm:text-[16px]">
+            Bordados personalizados, criados em Curitiba com cuidado, delicadeza e muito carinho para transformar momentos em memórias.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-3 sm:gap-5">
+            <a href="#portfolio" className="group flex items-center gap-4 rounded-full bg-lime px-5 py-3 text-[8px] font-bold uppercase tracking-[0.1em] text-plum sm:gap-5 sm:px-6 sm:text-[9px]">
+              Ver trabalhos <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" strokeWidth={2} aria-hidden="true" />
+            </a>
+            <a href="#sobre" className="flex items-center gap-2 text-[8px] font-bold uppercase tracking-[0.1em] text-plum sm:text-[9px]">Conheça a Sil <span className="grid h-5 w-5 place-items-center rounded-full border border-plum"><ArrowUpRight size={12} strokeWidth={2} aria-hidden="true" /></span></a>
           </div>
-
-          <div className="absolute bottom-14 left-[37%] z-20 hidden h-[82px] w-[82px] rotate-[-10deg] place-items-center rounded-full border-[5px] border-cream bg-wine text-center text-[7px] font-bold leading-[1.4] tracking-[0.13em] text-cream outline outline-1 outline-wine md:grid">
-            FEITO À MÃO<br />COM CARINHO<br />DESDE 2017
-          </div>
-
-          <div className="relative mx-auto mt-8 h-[380px] w-full max-w-[470px] sm:absolute sm:bottom-12 sm:right-8 sm:mt-0 md:right-10 lg:right-16">
-            <span className="absolute left-4 top-3 z-30 rotate-[14deg] text-[51px] font-bold leading-none text-lilac [text-shadow:2px_2px_0_#B8D65B]">ϟ</span>
-            <div className="absolute left-[19%] top-0 z-10 w-[155px] rotate-[-5deg] bg-cream p-2 pb-8 shadow-[8px_9px_0_rgba(38,5,54,0.18)]">
-              <PhotoPlaceholder label={placeholderLabels.heroTop} className="h-[156px]" />
-            </div>
-            <div className="absolute bottom-4 left-0 z-20 h-[182px] w-[298px] rotate-[-8deg] rounded-[7px] border-[6px] border-[#bab7b5] bg-[#e4e2e0] p-6 pr-14 shadow-[9px_10px_0_rgba(38,5,54,0.16)] before:absolute before:right-1 before:top-7 before:h-[76px] before:w-[48px] before:rounded-full before:border-4 before:border-[#a8a6a4]">
-              <PhotoPlaceholder label={placeholderLabels.heroMain} className="h-full bg-sky" />
-              <span className="absolute bottom-3 right-4 text-2xl text-wine">✿</span>
-            </div>
-            <div className="absolute right-3 top-[84px] z-30 w-[101px] rotate-[10deg] bg-cream p-1.5 shadow-[7px_8px_0_rgba(38,5,54,0.18)]">
-              <PhotoPlaceholder label={placeholderLabels.stripOne} className="mb-1.5 h-[77px]" />
-              <PhotoPlaceholder label={placeholderLabels.stripTwo} className="mb-1.5 h-[77px]" />
-              <PhotoPlaceholder label={placeholderLabels.stripThree} className="h-[77px]" />
-            </div>
-            <span className="absolute bottom-0 left-[61%] z-30 rotate-[14deg] font-script text-[104px] leading-none text-lilac">⌁</span>
-            <span className="absolute bottom-12 right-0 z-30 -rotate-[22deg] font-script text-[86px] leading-none text-wine">⌇</span>
-          </div>
-        </section>
-
-        <div className="overflow-hidden whitespace-nowrap bg-sky py-2 text-[15px] text-plum sm:text-[17px] font-editorial">
-          <span className="inline-block animate-[marquee_24s_linear_infinite]">Enxovais personalizados&nbsp; / &nbsp;Toalhas bordadas&nbsp; / &nbsp;Kits de bebê&nbsp; / &nbsp;Batizados&nbsp; / &nbsp;Lembranças especiais&nbsp; / &nbsp;Enxovais personalizados&nbsp; / &nbsp;Toalhas bordadas&nbsp; / &nbsp;Kits de bebê&nbsp; / &nbsp;</span>
         </div>
 
-        <section id="portfolio" className="relative overflow-hidden bg-wine px-6 py-10 text-cream sm:px-10 sm:py-12">
-          <div className="mb-8 text-center">
-            <p className="text-[8px] font-bold tracking-[0.16em]">ESTE É O NOSSO ATELIÊ</p>
-            <h2 className="mx-auto mt-3 max-w-[600px] font-editorial text-[28px] leading-[1.05] sm:text-[34px]">Bordamos histórias com <em className="text-lime">cuidado</em> e <em className="text-lilac">carinho.</em></h2>
+        <div className="relative z-10 mx-auto mt-12 h-[350px] w-full max-w-[430px] min-[480px]:h-[390px] sm:mt-14 sm:h-[460px] sm:max-w-[510px] lg:absolute lg:bottom-0 lg:right-4 lg:mt-0 lg:w-[48%] lg:max-w-[600px] xl:right-8">
+          <div className="absolute right-0 top-0 h-[95%] w-[86%] rounded-t-[48%] bg-magenta" />
+          <div className="sunburst absolute right-[12%] top-[9%] h-36 w-36 text-cream/80 sm:h-48 sm:w-48" />
+          <div className="absolute -left-[4%] bottom-0 h-[46%] w-[47%] rounded-t-full bg-wine" />
+          <PhotoPlaceholder label="Foto principal da Sil · em breve" className="absolute bottom-0 right-[5%] h-[86%] w-[70%] rounded-t-[46%] border-4 border-cream/70 bg-lilac" />
+          <div className="absolute bottom-[12%] left-[1%] grid h-20 w-20 rotate-[-8deg] place-items-center rounded-full border-[7px] border-petal bg-cream text-center text-[7px] font-bold uppercase leading-[1.25] tracking-[0.08em] text-wine shadow-lg sm:bottom-[14%] sm:left-[2%] sm:h-24 sm:w-24 sm:border-[9px] sm:text-[8px] sm:tracking-[0.1em]">
+            Feito à mão<br />com carinho<br />desde 2017
           </div>
+        </div>
+      </section>
 
-          <div className="mx-auto grid max-w-[720px] items-center gap-0 md:grid-cols-[280px_1fr]">
-            <div className="relative mx-auto w-[230px] bg-cream px-3 pb-5 pt-7 text-plum [clip-path:polygon(0_2%,3%_0,6%_2%,9%_0,12%_2%,15%_0,18%_2%,21%_0,24%_2%,27%_0,30%_2%,33%_0,36%_2%,39%_0,42%_2%,45%_0,48%_2%,51%_0,54%_2%,57%_0,60%_2%,63%_0,66%_2%,69%_0,72%_2%,75%_0,78%_2%,81%_0,84%_2%,87%_0,90%_2%,93%_0,96%_2%,100%_0,100%_100%,0_100%)] md:mx-0">
-              <PhotoPlaceholder label={placeholderLabels.caseStudy} className="h-[290px] rounded-[29px] bg-lilac" />
-              <span className="absolute -top-5 left-6 -rotate-12 text-4xl">📷</span>
-              <span className="absolute bottom-6 -right-5 rotate-[-7deg] bg-lime px-2 py-1 font-script text-[22px] leading-none text-plum">feito à mão</span>
+      <section id="sobre" className="relative z-30 mx-auto grid w-[calc(100%-24px)] max-w-[1160px] overflow-hidden rounded-[30px] bg-cream shadow-[0_22px_60px_rgba(38,5,54,0.14)] sm:w-[calc(100%-32px)] sm:rounded-[42px] md:grid-cols-2 lg:-mt-4 lg:grid-cols-[0.95fr_1.05fr_0.9fr]">
+        <PhotoPlaceholder label="Foto do ateliê · em breve" className="min-h-[260px] bg-sky sm:min-h-[300px] md:min-h-[330px] lg:min-h-[360px]" />
+
+        <div className="flex flex-col justify-center px-7 py-10 sm:px-10">
+          <p className="font-display text-[24px] leading-[0.95] text-magenta sm:text-[30px]">OI, EU SOU A SIL.</p>
+          <h2 className="mt-2 font-display text-[27px] leading-[0.95] text-wine sm:text-[34px]">BORDO AFETO EM CADA DETALHE.</h2>
+          <p className="mt-6 text-[15px] leading-[1.65] text-plum">Cada peça nasce de uma conversa, ganha forma entre linhas e tecidos e chega até você carregada de intenção. Mais do que personalizar, meu trabalho é guardar histórias.</p>
+          <p className="mt-5 flex items-center gap-2 font-script text-[46px] leading-none text-wine">Sil <Heart className="h-5 w-5 text-magenta" strokeWidth={2} aria-hidden="true" /></p>
+        </div>
+
+        <div className="flex flex-col justify-center border-t border-plum/15 px-7 py-8 md:col-span-2 lg:col-span-1 lg:border-l lg:border-t-0">
+          {aboutItems.map(({ icon: Icon, label }) => (
+            <div key={label} className="flex items-center gap-4 border-b border-plum/10 py-3 text-[14px] font-bold text-plum last:border-0">
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-petal text-wine"><Icon size={16} strokeWidth={2} aria-hidden="true" /></span>
+              {label}
             </div>
-            <article className="bg-cream px-7 py-7 text-plum sm:px-10 md:min-h-[324px]">
-              <p className="inline bg-petal px-2 py-1 font-editorial text-[17px]">Peças em destaque</p>
-              <h3 className="mt-4 border-b border-dashed border-plum/60 pb-2 font-script text-[45px] leading-none">enxoval especial</h3>
-              <p className="mt-4 max-w-[410px] text-[10px] leading-[1.5]">Bordados personalizados criados para acompanhar os primeiros capítulos de uma história. Cada peça é feita sob encomenda, com acabamento delicado e atenção ao que importa para você.</p>
-              <h4 className="mt-6 border-b border-dashed border-plum/60 pb-2 font-script text-[28px] leading-none">bordado personalizado</h4>
-              <p className="mt-1 text-[8px] font-bold tracking-[0.12em]">SERVIÇOS</p>
-              <div className="mt-5 grid grid-cols-3 gap-2 text-center text-[8px] text-plum">
-                <div className="rounded-lg bg-petal px-2 py-3"><b className="block text-lg font-normal">∞</b>DETALHES</div>
-                <div className="rounded-lg bg-lilac px-2 py-3"><b className="block text-lg font-normal">100%</b>ÚNICO</div>
-                <div className="rounded-lg bg-sky px-2 py-3"><b className="block text-lg font-normal">2017</b>DESDE</div>
+          ))}
+        </div>
+      </section>
+
+      <section id="portfolio" className="relative mx-auto mt-6 w-[calc(100%-24px)] max-w-[1220px] overflow-hidden rounded-[30px] bg-plum px-4 py-8 text-cream sm:mt-8 sm:w-[calc(100%-32px)] sm:rounded-[44px] sm:px-9 sm:py-10">
+        <Flower2 className="pointer-events-none absolute -right-8 -top-8 h-36 w-36 rotate-12 text-magenta" strokeWidth={1.4} aria-hidden="true" />
+        <div className="relative z-10 mb-6 flex items-center justify-between gap-4">
+          <h2 className="max-w-[240px] font-display text-[23px] leading-[0.95] tracking-[-0.04em] sm:max-w-none sm:text-[34px]">TRABALHOS SELECIONADOS</h2>
+          <a href="#contato" className="hidden rounded-full border border-cream/60 px-5 py-2 text-[8px] font-bold uppercase tracking-[0.1em] sm:block">Ver todos</a>
+        </div>
+
+        <div className="relative z-10 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {projects.map((project) => (
+            <article key={project.title} className="group rounded-[25px] bg-cream p-3 text-plum">
+              <div className="px-2 pb-3 pt-1">
+                <p className="text-[7px] font-bold uppercase tracking-[0.12em] text-wine">{project.category}</p>
+                <h3 className="mt-1 font-display text-[20px] leading-none text-wine">{project.title}</h3>
               </div>
-              <a href="#contato" className="mx-auto mt-5 block w-max border border-plum bg-lime px-3 py-1.5 text-[7px] font-bold tracking-[0.1em]">VER PORTFÓLIO</a>
+              <div className="relative">
+                <PhotoPlaceholder label={project.label} className={`aspect-[4/5] rounded-[18px] ${project.tone}`} />
+                <span className="absolute bottom-3 right-3"><ArrowButton label={`Abrir ${project.title}`} /></span>
+              </div>
             </article>
-          </div>
-          <button aria-label="Anterior" className="absolute left-5 top-1/2 hidden -translate-y-1/2 text-cream lg:block"><Arrow /></button>
-          <button aria-label="Próximo" className="absolute right-5 top-1/2 hidden -translate-y-1/2 text-cream lg:block"><Arrow direction="right" /></button>
-        </section>
+          ))}
+        </div>
+      </section>
 
-        <section id="servicos" className="bg-cream px-6 py-14 sm:px-10">
-          <h2 className="mb-7 text-center font-script text-[46px] leading-none text-plum">formas de bordar com a gente</h2>
-          <div className="mx-auto grid max-w-[760px] gap-4 md:grid-cols-3">
-            <article className="rounded-[24px] border-2 border-plum/60 bg-petal px-7 py-8 text-center">
-              <span className="text-[34px]">🧸</span>
-              <h3 className="mt-5 text-[12px] font-bold tracking-[0.1em]">BORDADOS INFANTIS</h3>
-              <p className="mx-auto mt-3 max-w-[175px] text-[10px] leading-[1.4]">Enxovais e peças cheias de delicadeza para os pequenos.</p>
-              <a href="#contato" className="mt-5 inline-block border border-plum px-3 py-1.5 text-[7px] font-bold tracking-[0.11em]">ENCOMENDAR</a>
-            </article>
-            <article className="rounded-[24px] border-2 border-plum/60 bg-sky px-7 py-8 text-center [clip-path:polygon(7%_0,93%_0,100%_7%,97%_17%,100%_27%,97%_37%,100%_47%,97%_57%,100%_67%,97%_77%,100%_87%,93%_100%,7%_100%,0_93%,3%_83%,0_73%,3%_63%,0_53%,3%_43%,0_33%,3%_23%,0_13%)]">
-              <span className="text-[34px]">🧵</span>
-              <h3 className="mt-5 text-[12px] font-bold tracking-[0.1em]">PEÇAS PERSONALIZADAS</h3>
-              <p className="mx-auto mt-3 max-w-[175px] text-[10px] leading-[1.4]">Bordados pensados para a sua ideia e o seu momento.</p>
-              <a href="#contato" className="mt-5 inline-block border border-plum px-3 py-1.5 text-[7px] font-bold tracking-[0.11em]">ENCOMENDAR</a>
-            </article>
-            <article className="rounded-[24px] border-2 border-plum/60 bg-lime px-7 py-8 text-center">
-              <span className="text-[34px]">🎁</span>
-              <h3 className="mt-5 text-[12px] font-bold tracking-[0.1em]">KITS ESPECIAIS</h3>
-              <p className="mx-auto mt-3 max-w-[175px] text-[10px] leading-[1.4]">Presentes e lembranças feitos para marcar ocasiões únicas.</p>
-              <a href="#contato" className="mt-5 inline-block border border-plum px-3 py-1.5 text-[7px] font-bold tracking-[0.11em]">ENCOMENDAR</a>
-            </article>
+      <section id="servicos" className="relative mx-auto mt-6 grid w-[calc(100%-24px)] max-w-[1220px] overflow-hidden rounded-[30px] bg-orchid/70 sm:mt-8 sm:w-[calc(100%-32px)] sm:rounded-[44px] lg:grid-cols-[1.08fr_0.92fr]">
+        <div className="px-5 py-10 sm:px-10 sm:py-12 lg:px-12">
+          <h2 className="font-display text-[27px] leading-none text-wine sm:text-[38px]">SERVIÇOS DA MARCA</h2>
+          <div className="mt-8 grid gap-x-8 gap-y-7 sm:grid-cols-2">
+            {services.map(({ icon: Icon, title, description }) => (
+              <article key={title} className="grid min-w-0 grid-cols-[40px_1fr] gap-3 sm:grid-cols-[44px_1fr]">
+                <span className="grid h-10 w-10 place-items-center rounded-full bg-magenta text-cream sm:h-11 sm:w-11"><Icon size={19} strokeWidth={2} aria-hidden="true" /></span>
+                <div>
+                  <h3 className="text-[14px] font-bold text-plum">{title}</h3>
+                  <p className="mt-1.5 text-[13px] leading-[1.55] text-plum/85">{description}</p>
+                </div>
+              </article>
+            ))}
           </div>
-        </section>
-
-        <section id="sobre" className="border-t border-plum/60 bg-cream md:grid md:grid-cols-2">
-          <div className="flex min-h-[440px] flex-col items-center justify-center px-8 py-14 text-center sm:px-16">
-            <div className="mb-3 rounded-full bg-lilac px-3 py-2 font-script text-[22px] leading-none text-wine">bordados da sil</div>
-            <p className="font-script text-[30px] leading-none text-wine">feito com amor<br />em Curitiba</p>
-            <h2 className="mt-6 font-editorial text-[29px] leading-[1.03] text-plum">Do nosso ateliê<br />para a sua história</h2>
-            <p className="mt-5 max-w-[270px] text-[10px] leading-[1.55]">Desde 2017, a Sil transforma linhas e tecidos em peças únicas. Cada encomenda nasce de uma conversa e ganha forma com o cuidado que só o trabalho manual tem.</p>
-            <a href="#contato" className="mt-6 border border-plum bg-lime px-4 py-2 text-[8px] font-bold tracking-[0.12em] text-plum">CONHEÇA A SIL</a>
-          </div>
-          <div className="grid min-h-[440px] grid-cols-3 gap-[2px] bg-plum/60">
-            <PhotoPlaceholder label={placeholderLabels.aboutOne} className="h-[170px] bg-petal" />
-            <PhotoPlaceholder label={placeholderLabels.aboutTwo} className="h-[170px] bg-sky" />
-            <PhotoPlaceholder label={placeholderLabels.aboutThree} className="h-[170px] bg-lilac" />
-            <PhotoPlaceholder label={placeholderLabels.aboutFour} className="h-[170px] bg-lime" />
-            <PhotoPlaceholder label={placeholderLabels.aboutFive} className="h-[170px] bg-petal" />
-            <PhotoPlaceholder label={placeholderLabels.aboutSix} className="h-[170px] bg-sky" />
-          </div>
-        </section>
-
-        <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 bg-plum px-5 py-5 text-center font-editorial text-[14px] text-cream/90 sm:gap-x-10 sm:text-[16px]">
-          <span>enxovais</span><span>toalhas</span><span>batizados</span><span>lembranças</span><span>presentes</span>
         </div>
 
-        <section id="contato" className="relative overflow-hidden bg-magenta px-9 py-14 text-center text-cream sm:px-16">
-          <p className="text-[8px] font-bold tracking-[0.17em]">CARINHO DE QUEM JÁ RECEBEU</p>
-          <blockquote className="mx-auto mt-5 max-w-[570px] font-editorial text-[27px] leading-[1.08] sm:text-[33px]">“Fiquei emocionada quando vi a peça pronta. Cada detalhe estava ainda mais bonito do que eu imaginei.”</blockquote>
-          <p className="mt-4 font-script text-[24px] text-lilac">— cliente Bordados da Sil</p>
-          <button aria-label="Depoimento anterior" className="absolute left-5 top-1/2 hidden -translate-y-1/2 sm:block"><Arrow /></button>
-          <button aria-label="Próximo depoimento" className="absolute right-5 top-1/2 hidden -translate-y-1/2 sm:block"><Arrow direction="right" /></button>
-          <span className="absolute bottom-4 left-[18%] text-3xl text-lime">✦</span>
-          <span className="absolute right-[18%] top-5 text-3xl text-lilac">✿</span>
-        </section>
-
-        <footer id="instagram" className="flex flex-col items-center justify-between gap-3 bg-plum px-7 py-7 text-center text-cream sm:flex-row sm:text-left">
-          <div>
-            <div className="flex items-center justify-center gap-2 sm:justify-start"><SewingMachineMark className="text-lime" /><span className="text-[24px] font-bold tracking-[-0.06em]">bordados da sil</span></div>
-            <p className="mt-2 text-[9px] text-cream/75">Bordados personalizados feitos com muito amor e carinho.</p>
+        <div id="experiencia" className="relative bg-petal px-5 py-10 sm:px-10 sm:py-12 lg:px-12">
+          <Flower2 className="pointer-events-none absolute -bottom-12 -right-10 h-40 w-40 rotate-12 text-magenta opacity-25" strokeWidth={1.3} aria-hidden="true" />
+          <h2 className="relative z-10 font-display text-[27px] leading-[0.95] text-magenta sm:text-[38px]">EXPERIÊNCIA<br />EM NÚMEROS</h2>
+          <div className="relative z-10 mt-8 grid grid-cols-2 gap-3">
+            {[
+              ["8+", "anos bordando", "bg-cream"],
+              ["500+", "peças criadas", "bg-lilac"],
+              ["100%", "feito com carinho", "bg-sky"],
+              ["∞", "histórias possíveis", "bg-lime"],
+            ].map(([number, label, color]) => (
+              <div key={label} className={`min-w-0 rounded-[18px] p-4 text-center text-plum sm:rounded-[22px] sm:p-5 ${color}`}>
+                <strong className="font-display text-[29px] leading-none text-wine sm:text-[42px]">{number}</strong>
+                <p className="mt-2 text-[8px] font-bold uppercase tracking-[0.08em]">{label}</p>
+              </div>
+            ))}
           </div>
-          <a href="#inicio" className="border border-lime px-4 py-2 text-[8px] font-bold tracking-[0.12em] text-lime">VOLTAR AO TOPO</a>
-        </footer>
-      </div>
+        </div>
+      </section>
+
+      <section className="relative mx-auto w-full max-w-[1220px] px-4 py-12 sm:px-10 sm:py-16">
+        <Waves className="pointer-events-none absolute -left-2 top-6 h-20 w-20 text-lime opacity-60" strokeWidth={1.3} aria-hidden="true" />
+        <div className="relative z-10 flex items-center gap-3">
+          <h2 className="font-display text-[25px] leading-none text-wine sm:text-[36px]">CARINHO DE CLIENTE</h2>
+          <Heart className="h-6 w-6 fill-magenta text-magenta" strokeWidth={1.5} aria-hidden="true" />
+        </div>
+        <div className="relative z-10 mt-7 grid gap-4 md:grid-cols-3">
+          {testimonials.map((testimonial) => (
+            <blockquote key={testimonial.name} className="rounded-[25px] bg-petal/80 p-7 text-plum">
+              <MessageCircleHeart className="h-7 w-7 text-magenta" strokeWidth={1.8} aria-hidden="true" />
+              <p className="mt-2 text-[14px] leading-[1.6]">{testimonial.quote}</p>
+              <footer className="mt-5 text-[10px] font-bold uppercase tracking-[0.08em] text-wine">{testimonial.name}</footer>
+            </blockquote>
+          ))}
+        </div>
+      </section>
+
+      <footer id="contato" className="relative mx-auto mb-3 w-[calc(100%-24px)] max-w-[1220px] overflow-hidden rounded-[30px] bg-wine px-5 py-9 text-cream sm:mb-5 sm:w-[calc(100%-32px)] sm:rounded-[44px] sm:px-10 sm:py-10 lg:px-14">
+        <Flower2 className="pointer-events-none absolute -bottom-10 -right-8 h-40 w-40 rotate-12 text-lime" strokeWidth={1.3} aria-hidden="true" />
+        <Asterisk className="pointer-events-none absolute -left-8 bottom-6 h-28 w-28 rotate-12 text-magenta" strokeWidth={1.4} aria-hidden="true" />
+        <div className="relative z-10 grid items-end gap-8 lg:grid-cols-[1.25fr_0.75fr]">
+          <div>
+            <h2 className="footer-title font-display leading-[0.84] tracking-[-0.05em]">VAMOS BORDAR</h2>
+            <p className="footer-script -mt-1 font-script leading-none text-lilac">algo inesquecível</p>
+            <div className="mt-7 flex min-w-0 flex-col gap-3 text-[8px] font-bold uppercase tracking-[0.06em] sm:mt-8 sm:flex-row sm:flex-wrap sm:gap-x-7 sm:text-[9px] sm:tracking-[0.08em]">
+              <a href="mailto:contato@bordadosdasil.com.br" className="flex items-center gap-2 break-all sm:break-normal"><Mail size={15} strokeWidth={2} aria-hidden="true" /> contato@bordadosdasil.com.br</a>
+              <a href="#instagram" className="flex items-center gap-2"><AtSign size={15} strokeWidth={2} aria-hidden="true" /> @bordadosdasilcuritiba</a>
+              <span className="flex items-center gap-2"><MapPin size={15} strokeWidth={2} aria-hidden="true" /> Curitiba · PR</span>
+            </div>
+          </div>
+          <div className="rounded-[24px] bg-magenta p-5 sm:rounded-[28px] sm:p-7">
+            <p className="font-display text-[18px] leading-none sm:text-[21px]">TEM UMA IDEIA EM MENTE?</p>
+            <p className="mt-3 text-[14px] leading-[1.6] text-cream/90">Conte para a Sil o que você imagina e receba uma proposta feita para o seu momento.</p>
+            <a href="https://wa.me/55" className="mt-6 inline-flex items-center gap-4 rounded-full bg-lime px-5 py-3 text-[9px] font-bold uppercase tracking-[0.08em] text-plum">
+              Fale com a Sil <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+            </a>
+          </div>
+        </div>
+      </footer>
     </main>
   );
 }
